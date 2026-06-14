@@ -7,3 +7,5 @@ google-auth-oauthlib
 google-api-python-client
 pdf2image
 pdfplumber
+torch
+torchvision
