@@ -1,0 +1,9 @@
+streamlit
+sentence-transformers
+scikit-learn
+numpy
+google-auth
+google-auth-oauthlib
+google-api-python-client
+pdf2image
+pdfplumber
