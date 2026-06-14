@@ -27,19 +27,28 @@ def load_data():
 
 @st.cache_resource(show_spinner=False)
 def load_drive_service():
-    creds = None
-    if os.path.exists('token.pkl'):
-        with open('token.pkl', 'rb') as token:
-            creds = pickle.load(token)
+    import base64
+    import pickle
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    
+    # Load from Streamlit secrets
+    token_b64 = st.secrets["google"]["token"]
+    token_bytes = base64.b64decode(token_b64)
+    creds = pickle.loads(token_bytes)
+    
+    # Refresh if expired
     if creds and creds.expired and creds.refresh_token:
         creds.refresh(Request())
-    service = build('drive', 'v3', credentials=creds)
+    
+    service = build(
+        'drive', 
+        'v3', 
+        credentials=creds,
+        cache_discovery=False  # 👈 prevents GCE metadata lookup
+    )
     return service
-
-model = load_model()
-chunked_data, embeddings, gdocs_index = load_data()
-service = load_drive_service()
-
 # ── Search Functions ───────────────────────────────────────────────────────────
 
 def semantic_search(query, chunked_data, embeddings, model, top_k=5):
