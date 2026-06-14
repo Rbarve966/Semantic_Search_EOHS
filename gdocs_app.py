@@ -49,6 +49,11 @@ def load_drive_service():
         cache_discovery=False  # 👈 prevents GCE metadata lookup
     )
     return service
+
+# Add these lines before the UI section
+model = load_model()
+chunked_data, embeddings, gdocs_index = load_data()
+service = load_drive_service()
 # ── Search Functions ───────────────────────────────────────────────────────────
 
 def semantic_search(query, chunked_data, embeddings, model, top_k=5):
